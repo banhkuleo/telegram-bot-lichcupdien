@@ -5,6 +5,7 @@ __pycache__/
 *$py.class
 
 # Runtime data
+data/
 *.sqlite3
 *.sqlite3-*
 *.db

@@ -1,0 +1,17 @@
+services:
+  bot:
+    image: ${BOT_IMAGE:-ghcr.io/banhkuleo/telegram-bot-lichcupdien:latest}
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      SUBSCRIPTIONS_DB: /app/data/subscriptions.sqlite3
+      AREA_ALIASES_FILE: /app/area_aliases.json
+    volumes:
+      - ./data:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

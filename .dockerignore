@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!requirements.txt
+!bot.py
+!setup_helper.py
+!*.json
