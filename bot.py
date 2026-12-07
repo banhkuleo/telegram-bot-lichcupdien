@@ -10,6 +10,7 @@ import requests
 import sqlite3
 import threading
 import time
+import unicodedata
 from bs4 import BeautifulSoup
 import telebot
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton
@@ -593,15 +594,8 @@ def build_disable_subscriptions_markup(subscriptions, customer_subscriptions=Non
 
 # ORIGINAL HELPERS EXTRACTED
 def remove_accents(input_str):
-    s1 = u'ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝàáâãèéêìíòóôõùúýĂăĐđĨĩŨũƠơƯưẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẬậẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỴỵỶỷỸỹ'
-    s0 = u'AAAAEEEIIOOOOUUYaaaaeeeioooouuyAaDdIiUuOoUuAaAaAaAaAaAaAaAaAaAaAaAaEeEeEeEeEeEeEeEeIiIiOoOoOoOoOoOoOoOoOoOoOoOoUuUuUuUuUuUuUuYyYyYyYy'
-    s = ''
-    for c in input_str:
-        if c in s1:
-            s += s0[s1.index(c)]
-        else:
-            s += c
-    return s.lower()
+    normalized = unicodedata.normalize('NFD', input_str.lower()).replace('đ', 'd')
+    return ''.join(char for char in normalized if not unicodedata.combining(char))
 
 # Helper function to extract commune name from location string
 def extract_commune(location):

@@ -30,6 +30,7 @@ jobs:
         run: |
           python3 -m py_compile bot.py setup_helper.py
           python3 test_spc_callbacks.py
+          python3 test_notification_keywords.py
 
       - name: Chuẩn hóa tên image
         run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
